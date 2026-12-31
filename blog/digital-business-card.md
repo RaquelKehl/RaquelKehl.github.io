@@ -36,21 +36,21 @@ The stack is deliberately minimal — the discipline *is* the architecture:
 - **The NFC chip itself carries 30 bytes**: a single NDEF URI record, write-locked after programming. No contact data lives on hardware — tap a card printed today, reach the identity of any future day
 - **A reproducible print pipeline**: Python-generated press-ready artwork (600 dpi, ISO ID-1 format with bleed) built from the same design tokens and the same vector assets as the website
 
-Privacy is architectural, not cosmetic: the phone number, for instance, exists only as a build-time variable on my machine — never in any repository's history — and the card page is deliberately excluded from search indexing. Like a paper card, it is seen by the people I hand it to.
+Privacy is architectural, not cosmetic: the card uses no cookies and no trackers, and its page asks search engines not to list it.
 
 ## Core Features
 
 - **Tap-to-share**: NFC tap or QR scan opens the card directly; the physical layer never needs reprogramming
 - **One-tap vCard**: a spec-clean vCard download, staged through the tap-moment confirmation flow — the OS save dialog appears as the *consequence* of choosing "Save contact", mirroring the physical exchange
-- **Structured routing**: the identity layer, a data-minimisation notice and a reserved booking surface as independent routes — each maintainable on its own
+- **Structured routing**: the identity layer, a data-minimisation notice and the booking page as independent routes — each maintainable on its own
 - **Dual-theme system** with persistent, cookie-free preference and full keyboard/screen-reader support
 - **Verified quality bar**: WCAG AA throughout; Lighthouse 100/100/100/100 on every page
 
-## Future Roadmap
+## Beyond the card
 
 The card is the front door of a growing ecosystem — and the next room is already built:
 
-- **Self-service appointment booking**: a privacy-conscious scheduling flow backed by a Node.js + PostgreSQL service that syncs free/busy state with my calendar via CalDAV — exposing available time slots, never calendar contents. The system is code-complete and verified in private testing: double-booking is made impossible at the database level (temporal exclusion constraints, not just application checks), appointment types and working hours live as data rather than code, and the entire stack runs locally in mock mode without a single credential. Same design system, same zero-tracker discipline — launching once the Swiss hosting is provisioned.
+- **Self-service appointment booking**: a privacy-conscious scheduling flow backed by a Node.js + PostgreSQL service that syncs free/busy state with my calendar via CalDAV — exposing available time slots, never calendar contents. The system is code-complete and verified in private testing: double-booking is made impossible at the database level (temporal exclusion constraints, not just application checks), appointment types and working hours live as data rather than code, and the entire stack runs locally in mock mode without a single credential. Same design system and same rule of no trackers. It has been live on Swiss hosting since November 2026.
 - **Meeting integrations** (Teams, Zoom, Google Meet) layered behind the booking service
 - **Deeper physical-digital touchpoints** — the design system already extends to print, email signature and social artwork generated from a single source of truth, and it is built to keep extending
 
